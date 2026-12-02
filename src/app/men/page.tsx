@@ -3,8 +3,19 @@ import { CollectionLanding } from '@/components/coastal/collection-landing';
 import { collectionsService } from '@/services';
 
 export const metadata: Metadata = {
-  title: 'Men',
-  description: 'Menswear essentials — organic clothing made for everyday life.',
+  title: 'Men’s Organic Clothing',
+  description:
+    'Men’s organic clothing for everyday life — clean silhouettes, quiet structure, clear materials.',
+  alternates: {
+    canonical: 'https://iwearorganic.com/men',
+  },
+  openGraph: {
+    title: 'Men’s Organic Clothing | I Wear Organic',
+    description:
+      'Soft Minimal menswear in organic materials — considered essentials, easy to wear.',
+    url: 'https://iwearorganic.com/men',
+    type: 'website',
+  },
 };
 
 export default async function MenPage() {

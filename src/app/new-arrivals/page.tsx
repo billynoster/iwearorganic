@@ -3,8 +3,19 @@ import { CollectionLanding } from '@/components/coastal/collection-landing';
 import { collectionsService } from '@/services';
 
 export const metadata: Metadata = {
-  title: 'New Arrivals',
-  description: 'New arrivals — organic clothing made for everyday life.',
+  title: 'New Organic Clothing Arrivals',
+  description:
+    'New arrivals in Soft Minimal organic clothing — fresh silhouettes, familiar ease.',
+  alternates: {
+    canonical: 'https://iwearorganic.com/new-arrivals',
+  },
+  openGraph: {
+    title: 'New Organic Clothing Arrivals | I Wear Organic',
+    description:
+      'Fresh Soft Minimal pieces in organic materials — made to be worn.',
+    url: 'https://iwearorganic.com/new-arrivals',
+    type: 'website',
+  },
 };
 
 export default async function NewArrivalsPage() {

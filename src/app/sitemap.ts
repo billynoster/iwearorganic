@@ -16,7 +16,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/men',
     '/women',
     '/new-arrivals',
-    '/rescuing-pets',
     '/shipping',
     '/shopping',
     '/privacy',

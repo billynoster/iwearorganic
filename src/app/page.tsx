@@ -10,9 +10,21 @@ import { catalogService } from '@/services';
 import { selectEverydayUniformProducts } from '@/lib/everyday-uniform';
 
 export const metadata: Metadata = {
-  title: 'I Wear Organic — Wear Better. Naturally.',
+  title: {
+    absolute: 'I Wear Organic | Organic Clothing — Wear Better. Naturally.',
+  },
   description:
-    'Wear Better. Naturally. Organic clothing made for everyday life.',
+    'Wear Better. Naturally. Soft Minimal organic clothing for everyday life — where organic isn’t a collection, it’s the entire store.',
+  alternates: {
+    canonical: 'https://iwearorganic.com',
+  },
+  openGraph: {
+    title: 'I Wear Organic | Organic Clothing',
+    description:
+      'Wear Better. Naturally. Soft Minimal organic clothing for everyday life.',
+    url: 'https://iwearorganic.com',
+    type: 'website',
+  },
 };
 
 /**

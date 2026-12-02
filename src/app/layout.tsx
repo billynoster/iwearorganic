@@ -6,10 +6,13 @@ import { CartProvider } from '@/context/cart-context';
 import { WishlistProvider } from '@/context/wishlist-context';
 import { CheckOnboarding } from '@/components/layout/check-onboarding';
 import { SiteChrome } from '@/components/coastal/site-chrome';
+import { SiteJsonLd } from '@/components/seo/site-json-ld';
 
 export const dynamic = 'force-dynamic';
 
 const SITE_URL = 'https://iwearorganic.com';
+const SITE_DESCRIPTION =
+  'Wear Better. Naturally. Organic clothing made for everyday life — where organic isn’t a collection, it’s the entire store.';
 const OG_IMAGE = {
   url: '/brand/social/og-default.jpg',
   width: 1200,
@@ -22,30 +25,28 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: '%s | I Wear Organic',
-    default: 'I Wear Organic',
+    default: 'I Wear Organic | Organic Clothing',
   },
-  description:
-    'Wear Better. Naturally. Organic clothing made for everyday life.',
+  description: SITE_DESCRIPTION,
   keywords: [
-    'fashion',
-    'organic',
-    'apparel',
+    'organic clothing',
+    'organic apparel',
+    'organic cotton',
     'i wear organic',
-    'ecommerce',
   ],
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: SITE_URL,
-    title: 'I Wear Organic',
-    description: 'Wear Better. Naturally. Organic clothing made for everyday life.',
+    title: 'I Wear Organic | Organic Clothing',
+    description: SITE_DESCRIPTION,
     siteName: 'I Wear Organic',
     images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'I Wear Organic',
-    description: 'Wear Better. Naturally.',
+    title: 'I Wear Organic | Organic Clothing',
+    description: 'Wear Better. Naturally. Organic clothing for everyday life.',
     creator: '@iwearorganic',
     images: [OG_IMAGE.url],
   },
@@ -120,6 +121,7 @@ export default function RootLayout({
             <meta name="apple-itunes-app" content="app-id=6811465301" /> */}
       </head>
       <body className="font-body antialiased">
+        <SiteJsonLd />
         <FirebaseClientProvider>
           <WishlistProvider>
             <CartProvider>

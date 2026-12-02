@@ -1,9 +1,14 @@
-
+import type { Metadata } from 'next';
+import { NOINDEX_ROBOTS } from '@/lib/seo-noindex';
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Heart, Home, Dog, Cat } from 'lucide-react';
+
+export const metadata: Metadata = {
+  robots: NOINDEX_ROBOTS,
+};
 
 export default function RescuingPetsPage() {
   return (
