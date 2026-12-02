@@ -4,7 +4,18 @@ import { PageHero } from '@/components/coastal/page-hero';
 
 export const metadata: Metadata = {
   title: 'Shipping & Returns',
-  description: 'Shipping and returns information for i wear organic.',
+  description:
+    'Shipping and returns for I Wear Organic — made-to-order windows, tracking, and how to start a return.',
+  alternates: {
+    canonical: 'https://iwearorganic.com/shipping',
+  },
+  openGraph: {
+    title: 'Shipping & Returns | I Wear Organic',
+    description:
+      'Clear shipping and returns guidance for Soft Minimal organic clothing orders.',
+    url: 'https://iwearorganic.com/shipping',
+    type: 'website',
+  },
 };
 
 export default function ShippingPage() {

@@ -8,12 +8,13 @@ import { getPublishedEdits } from '@/content/lookbook-edits';
 export const metadata: Metadata = {
   title: 'Lookbook',
   description:
-    'Wear the moment. Style edits, looks, and fashion films from i wear organic — shop the pieces.',
+    'Wear the moment. Style edits, looks, and fashion films from I Wear Organic — Soft Minimal organic clothing you can shop.',
   openGraph: {
-    title: 'Lookbook | i wear organic',
+    title: 'Lookbook | I Wear Organic',
     description:
       'A collection of looks, places, and everyday moments. Find your style. Shop the pieces.',
     url: 'https://iwearorganic.com/lookbook',
+    type: 'website',
   },
   alternates: {
     canonical: 'https://iwearorganic.com/lookbook',

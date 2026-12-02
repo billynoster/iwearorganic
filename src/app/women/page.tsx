@@ -26,7 +26,8 @@ export default async function WomenPage() {
       eyebrow="Shop / Women"
       title="Womenswear."
       editorialTitle
-      description="Soft lines, lasting presence — pieces meant for wherever the day takes you."
+      description="Soft lines, lasting presence — women’s organic clothing meant for wherever the day takes you."
+      support="Organic cotton and carefully selected fibers, with clear composition on every product page."
       products={products}
       usingFixtures={meta.usingFixtures}
       catalogUnavailable={Boolean(meta.catalogUnavailable)}

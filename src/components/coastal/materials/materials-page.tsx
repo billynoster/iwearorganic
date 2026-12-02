@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SoftFaq } from '@/components/seo/soft-faq';
 
 const PRINCIPLES = [
   {
@@ -16,6 +17,24 @@ const PRINCIPLES = [
   {
     title: 'Transparency',
     body: 'You should be able to understand what your clothing is made from without decoding marketing language.',
+  },
+] as const;
+
+const MATERIALS_FAQS = [
+  {
+    question: 'What materials does I Wear Organic use?',
+    answer:
+      'Organic cotton is at the center of our approach. Depending on the garment, it may be used alone or combined with other carefully selected fibers for structure, warmth, durability, or performance. Each product page lists its specific composition.',
+  },
+  {
+    question: 'Are recycled fibers used in some garments?',
+    answer:
+      'Some garments may include recycled fibers when they help warmth, structure, durability, or everyday performance — for example, organic cotton with recycled polyester in a fleece hoodie. When recycled materials are used, we identify them clearly rather than calling the garment simply “organic.”',
+  },
+  {
+    question: 'Where can I find a product’s exact fiber composition?',
+    answer:
+      'On the individual product page. Not every garment uses the same blend — some are 100% organic cotton; others combine organic cotton with recycled polyester or similar. We keep composition specific to the garment you are buying.',
   },
 ] as const;
 
@@ -173,15 +192,29 @@ export function MaterialsPageContent() {
                   product page.
                 </p>
               </div>
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
                 <Link href="/shopping" className="ca-text-link">
                   Shop the collection
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <Link href="/organic-standards" className="ca-text-link">
+                  Organic Standards
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <Link href="/women" className="ca-text-link">
+                  Women
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <Link href="/men" className="ca-text-link">
+                  Men
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
           </div>
         </section>
+
+        <SoftFaq faqs={[...MATERIALS_FAQS]} />
 
         <section
           id="designed-to-be-worn"

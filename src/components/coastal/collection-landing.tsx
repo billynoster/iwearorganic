@@ -1,9 +1,12 @@
 import { Suspense } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { PageHero } from '@/components/coastal/page-hero';
 import { CollectionDiscovery } from '@/components/coastal/discovery/collection-discovery';
 import { PlpView } from '@/components/coastal/plp-view';
 import { ProductGridSkeleton } from '@/components/coastal/product-grid-skeleton';
+import { JsonLd } from '@/components/seo/json-ld';
+import { getBreadcrumbListJsonLd } from '@/lib/json-ld';
 import { cn } from '@/lib/utils';
 import type { Product } from '@/services/types';
 
@@ -11,6 +14,8 @@ interface CollectionLandingProps {
   eyebrow: string;
   title: string;
   description: string;
+  /** Optional second Soft Minimal intro sentence. */
+  support?: string;
   editorialTitle?: boolean;
   products: Product[];
   usingFixtures: boolean;
@@ -39,10 +44,21 @@ interface CollectionLandingProps {
   };
 }
 
+const COLLECTION_PATH: Record<
+  NonNullable<CollectionLandingProps['activeCollection']>,
+  { href: string; crumb: string }
+> = {
+  all: { href: '/shopping', crumb: 'Shop' },
+  men: { href: '/men', crumb: 'Men' },
+  women: { href: '/women', crumb: 'Women' },
+  'new-arrivals': { href: '/new-arrivals', crumb: 'New Arrivals' },
+};
+
 export function CollectionLanding({
   eyebrow,
   title,
   description,
+  support,
   editorialTitle = false,
   products,
   usingFixtures,
@@ -66,13 +82,64 @@ export function CollectionLanding({
   ];
 
   const overlayOnLeft = bannerOverlay?.side !== 'right';
+  const current =
+    activeCollection != null ? COLLECTION_PATH[activeCollection] : null;
+  const relatedCollections = collectionLinks.filter((link) => !link.active);
 
   return (
     <main>
+      {current ? (
+        <JsonLd
+          data={getBreadcrumbListJsonLd([
+            { name: 'Home', href: '/' },
+            { name: 'Shop', href: '/shopping' },
+            ...(activeCollection === 'all'
+              ? []
+              : [{ name: current.crumb, href: current.href }]),
+          ])}
+        />
+      ) : null}
+
+      <nav
+        aria-label="Breadcrumb"
+        className="border-b border-oat/60 bg-cotton"
+      >
+        <div className="ca-container py-3">
+          <ol className="flex flex-wrap items-center gap-2 font-body text-xs tracking-[0.01em] text-mineral-ink/55">
+            <li>
+              <Link
+                href="/"
+                className="inline-flex min-h-11 items-center hover:text-mineral-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+              >
+                Home
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link
+                href="/shopping"
+                className="inline-flex min-h-11 items-center hover:text-mineral-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+              >
+                Shop
+              </Link>
+            </li>
+            {current && activeCollection !== 'all' ? (
+              <>
+                <li aria-hidden="true">/</li>
+                <li className="text-mineral-ink" aria-current="page">
+                  {current.crumb}
+                </li>
+              </>
+            ) : null}
+          </ol>
+        </div>
+      </nav>
+
       <PageHero
         eyebrow={eyebrow}
         title={title}
         description={description}
+        support={support}
         editorial={editorialTitle}
       />
       <div
@@ -200,6 +267,32 @@ export function CollectionLanding({
             />
           )}
         </Suspense>
+
+        <aside
+          aria-label="About our materials"
+          className="mt-14 border-t border-oat/70 pt-10 sm:mt-16 sm:pt-12"
+        >
+          <p className="ca-lede max-w-2xl">
+            Organic materials are the standard here — not a side collection.
+            Composition is listed on every product page.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+            <Link href="/materials" className="ca-text-link">
+              Materials
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/organic-standards" className="ca-text-link">
+              Organic Standards
+              <span aria-hidden="true">→</span>
+            </Link>
+            {relatedCollections.slice(0, 2).map((link) => (
+              <Link key={link.href} href={link.href} className="ca-text-link">
+                {link.label}
+                <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
+        </aside>
       </div>
     </main>
   );

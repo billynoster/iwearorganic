@@ -636,6 +636,35 @@ export function ProductDetailCoastal({
 
           <div className="ca-section-rule min-w-0">
             <h2 className="font-body text-sm font-medium uppercase tracking-[0.14em] text-mineral-ink">
+              Materials
+            </h2>
+            <p className="mt-4 font-body text-sm leading-relaxed text-mineral-ink/65">
+              Composition is listed on this page when the catalog provides it.
+              How we talk about organic fibers and certifications lives on our
+              standards pages.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+              <Link href="/materials" className="ca-text-link text-sm">
+                Materials
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/organic-standards" className="ca-text-link text-sm">
+                Organic Standards
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/women" className="ca-text-link text-sm">
+                Women
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/men" className="ca-text-link text-sm">
+                Men
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="ca-section-rule min-w-0">
+            <h2 className="font-body text-sm font-medium uppercase tracking-[0.14em] text-mineral-ink">
               Shipping & returns
             </h2>
             <ul className="mt-4 space-y-2 break-words font-body text-sm leading-relaxed text-mineral-ink/65">

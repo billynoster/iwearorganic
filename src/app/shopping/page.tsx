@@ -26,7 +26,8 @@ export default async function ShoppingPage() {
       eyebrow="Shop"
       title="The Everyday Collection."
       editorialTitle
-      description="Considered essentials for wherever the day takes you."
+      description="Considered Soft Minimal essentials — organic clothing for wherever the day takes you."
+      support="Women’s and men’s pieces share one standard: organic materials are the entire store, not a side collection."
       products={products}
       usingFixtures={meta.usingFixtures}
       catalogUnavailable={Boolean(meta.catalogUnavailable)}
