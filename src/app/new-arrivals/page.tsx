@@ -27,7 +27,8 @@ export default async function NewArrivalsPage() {
       eyebrow="Shop / New Arrivals"
       title="New Arrivals."
       editorialTitle
-      description="Fresh silhouettes, familiar ease — made to be worn."
+      description="Fresh silhouettes, familiar ease — new organic clothing made to be worn."
+      support="Same Soft Minimal standard as the rest of the store: clear materials, everyday pieces."
       products={products}
       usingFixtures={meta.usingFixtures}
       catalogUnavailable={Boolean(meta.catalogUnavailable)}

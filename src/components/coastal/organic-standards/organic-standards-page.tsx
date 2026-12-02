@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SoftFaq } from '@/components/seo/soft-faq';
 
 const AVOID_TERMS = [
   'sustainable',
@@ -15,6 +16,24 @@ const PREFER_FACTS = [
   'garment construction',
   'applicable certifications',
   'care information',
+] as const;
+
+const STANDARDS_FAQS = [
+  {
+    question: 'What does “organic” mean at I Wear Organic?',
+    answer:
+      'When we describe a fiber or material as organic, that claim should be supported by the specifications and documentation associated with the product or material. We use “organic” for actual material content — not as a vague lifestyle term.',
+  },
+  {
+    question: 'Do you claim GOTS or other certifications on every product?',
+    answer:
+      'No. Certification language is only shown when it applies to that specific product, fabric, supplier, or production process. We do not apply certification claims broadly across the catalog where they cannot be verified.',
+  },
+  {
+    question: 'Why do some products mix organic cotton with other fibers?',
+    answer:
+      'Different garments need different constructions. A piece might be 100% organic cotton, or a blend such as organic cotton with recycled polyester. What matters is that the composition is listed clearly on the product page so you can see exactly what you are buying.',
+  },
 ] as const;
 
 /**
@@ -122,10 +141,20 @@ export function OrganicStandardsPageContent() {
                   Shop the collection
                   <span aria-hidden="true">→</span>
                 </Link>
+                <Link href="/women" className="ca-text-link">
+                  Women
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <Link href="/men" className="ca-text-link">
+                  Men
+                  <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </div>
           </div>
         </section>
+
+        <SoftFaq faqs={[...STANDARDS_FAQS]} />
 
         <section
           id="certifications"

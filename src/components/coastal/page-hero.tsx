@@ -6,6 +6,8 @@ interface PageHeroProps {
   editorial?: boolean;
   title: string;
   description?: string;
+  /** Optional second Soft Minimal sentence under the lede. */
+  support?: string;
 }
 
 export function PageHero({
@@ -13,6 +15,7 @@ export function PageHero({
   editorial = false,
   title,
   description,
+  support,
 }: PageHeroProps) {
   return (
     <header className="border-b border-oat/70 bg-cotton">
@@ -29,6 +32,9 @@ export function PageHero({
         </h1>
         {description ? (
           <p className="ca-lede mt-4 max-w-xl sm:mt-5">{description}</p>
+        ) : null}
+        {support ? (
+          <p className="ca-lede mt-3 max-w-xl text-mineral-ink/70">{support}</p>
         ) : null}
       </div>
     </header>

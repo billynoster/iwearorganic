@@ -26,7 +26,8 @@ export default async function MenPage() {
       eyebrow="Shop / Men"
       title="Menswear."
       editorialTitle
-      description="Quiet structure for coastal days — considered essentials, easy to wear."
+      description="Quiet structure for coastal days — men’s organic clothing that stays easy to wear."
+      support="Clean silhouettes in organic materials, with composition listed on every product page."
       products={products}
       usingFixtures={meta.usingFixtures}
       catalogUnavailable={Boolean(meta.catalogUnavailable)}
