@@ -3,8 +3,19 @@ import { CollectionLanding } from '@/components/coastal/collection-landing';
 import { collectionsService } from '@/services';
 
 export const metadata: Metadata = {
-  title: 'Women',
-  description: 'Womenswear essentials — organic clothing made for everyday life.',
+  title: 'Women’s Organic Clothing',
+  description:
+    'Women’s organic clothing for everyday life — soft lines, lasting presence, clear materials.',
+  alternates: {
+    canonical: 'https://iwearorganic.com/women',
+  },
+  openGraph: {
+    title: 'Women’s Organic Clothing | I Wear Organic',
+    description:
+      'Soft Minimal womenswear in organic materials — pieces meant for wherever the day takes you.',
+    url: 'https://iwearorganic.com/women',
+    type: 'website',
+  },
 };
 
 export default async function WomenPage() {

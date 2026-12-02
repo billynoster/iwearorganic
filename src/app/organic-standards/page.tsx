@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     absolute: 'Organic Standards | I Wear Organic',
   },
   description:
-    'Clear standards. Clearer choices. How I Wear Organic talks about organic materials, certifications, and product composition — without vague sustainability claims.',
+    'Clear standards for organic clothing. How I Wear Organic talks about materials, certifications, and product composition — without vague sustainability claims.',
   openGraph: {
     title: 'Organic Standards | I Wear Organic',
     description:

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     absolute: 'Materials | I Wear Organic',
   },
   description:
-    'Better starts with the material. Learn how I Wear Organic uses organic cotton and carefully selected fibers — with clear composition on every product page.',
+    'Better starts with the material. How I Wear Organic uses organic cotton and carefully selected fibers — with clear composition on every product page.',
   openGraph: {
     title: 'Materials | I Wear Organic',
     description:

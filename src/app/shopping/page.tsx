@@ -3,8 +3,19 @@ import { CollectionLanding } from '@/components/coastal/collection-landing';
 import { catalogService } from '@/services';
 
 export const metadata: Metadata = {
-  title: 'Shop',
-  description: 'Shop The Everyday Collection — i wear organic.',
+  title: 'Shop Organic Clothing',
+  description:
+    'Shop The Everyday Collection — Soft Minimal organic clothing made for wherever the day takes you.',
+  alternates: {
+    canonical: 'https://iwearorganic.com/shopping',
+  },
+  openGraph: {
+    title: 'Shop Organic Clothing | I Wear Organic',
+    description:
+      'The Everyday Collection — Soft Minimal organic clothing for everyday life.',
+    url: 'https://iwearorganic.com/shopping',
+    type: 'website',
+  },
 };
 
 export default async function ShoppingPage() {
